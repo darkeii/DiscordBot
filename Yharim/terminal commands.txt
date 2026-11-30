@@ -1,0 +1,6 @@
+Turn Off: ssh dragon "cd ~/DiscordBot && docker compose stop yharim"
+Turn On: ssh dragon "cd ~/DiscordBot && docker compose start yharim"
+Restart: ssh dragon "cd ~/DiscordBot && docker compose restart yharim"
+
+check status: ssh dragon "docker ps --filter name=yharim-bot"
+update bot: ssh dragon "cd ~/DiscordBot/Yharim/deploy.sh"

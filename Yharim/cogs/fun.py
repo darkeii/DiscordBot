@@ -1,0 +1,34 @@
+import random
+from discord.ext import commands
+
+class Fun(commands.Cog):
+    def __init__(self, client):
+        self.client = client
+
+    def remove_space(self, text):
+        chars = []
+        for char in text:
+            if char != " ":
+                chars.append(char)
+        return " ".join(chars)
+
+    @commands.command(aliases=["r","p","s"])
+    async def rps(self, ctx, * , item):
+        user_choice = self.remove_space(item.lower())
+        bot_choice = random.choice(["r","p","s"])
+        await ctx.send(f"{bot_choice}.")
+
+        if ((user_choice == "r" and bot_choice == "s") or
+            (user_choice == "p" and bot_choice == "r") or
+            (user_choice == "s" and bot_choice == "p")):
+            await ctx.send(f"You WON.")
+        elif ((user_choice == "r" and bot_choice == "p") or
+              (user_choice == "p" and bot_choice == "s") or
+              (user_choice == "s" and bot_choice == "r")):
+            await ctx.send(f"You LOST.")
+        else:
+            await ctx.send(f"DRAW.")
+
+
+async def setup(client):
+    await client.add_cog(Fun(client))
