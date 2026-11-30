@@ -12,11 +12,18 @@ class Fun(commands.Cog):
                 chars.append(char)
         return " ".join(chars)
 
-    @commands.command(aliases=["r","p","s"])
+    @commands.command()
     async def rps(self, ctx, * , item):
         user_choice = self.remove_space(item.lower())
-        bot_choice = random.choice(["r","p","s"])
-        await ctx.send(f"{bot_choice}.")
+        bot_choice = random.choice(["r", "p", "s"])
+
+        rps = {
+            "r": "Rock",
+            "p": "Paper",
+            "s": "Scissors",
+        }
+
+        await  ctx.send(f"{rps[bot_choice]}.")
 
         if ((user_choice == "r" and bot_choice == "s") or
             (user_choice == "p" and bot_choice == "r") or
