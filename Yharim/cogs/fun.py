@@ -33,8 +33,10 @@ class Fun(commands.Cog):
               (user_choice == "p" and bot_choice == "s") or
               (user_choice == "s" and bot_choice == "r")):
             await ctx.send(f"You LOST.")
+        elif (user_choice == bot_choice):
+            await  ctx.send(f"DRAW.")
         else:
-            await ctx.send(f"DRAW.")
+            await ctx.send(f"type r, p, s")
 
 
 async def setup(client):
