@@ -23,15 +23,15 @@ class Fun(commands.Cog):
             "s": "Scissors",
         }
 
-        await  ctx.send(f"{rps[bot_choice]}.")
-
         if ((user_choice == "r" and bot_choice == "s") or
             (user_choice == "p" and bot_choice == "r") or
             (user_choice == "s" and bot_choice == "p")):
+            await ctx.send(f"{rps[bot_choice]}.")
             await ctx.send(f"You WON.")
         elif ((user_choice == "r" and bot_choice == "p") or
               (user_choice == "p" and bot_choice == "s") or
               (user_choice == "s" and bot_choice == "r")):
+            await ctx.send(f"{rps[bot_choice]}.")
             await ctx.send(f"You LOST.")
         elif (user_choice == bot_choice):
             await  ctx.send(f"DRAW.")
