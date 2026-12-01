@@ -12,7 +12,7 @@ class Fun(commands.Cog):
         for char in text:
             if char != " ":
                 chars.append(char)
-        return " ".join(chars)
+        return "".join(chars)
 
     @commands.command()
     async def rps(self, ctx, * , item):         #rock, paper, scissor game
