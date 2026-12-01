@@ -1,6 +1,4 @@
 import random
-from os import remove
-
 from discord.ext import commands
 
 class Fun(commands.Cog):
@@ -49,6 +47,11 @@ class Fun(commands.Cog):
     async def toss(self, ctx):
         await ctx.send(random.choice(["Heads.", "Tails."]))
 
+    @commands.command(
+        brief="Pick a random winner from a list",
+        help="Splits comma-separated names and randomly selects one.",
+        usage="<name1, name2, ...>"
+    )
     @commands.command()
     async def spin(self, ctx, *, items):
         items = self.remove_space(items.lower())

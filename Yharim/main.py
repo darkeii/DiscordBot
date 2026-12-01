@@ -11,7 +11,7 @@ TOKEN= os.getenv("DISCORD_TOKEN")
 
 client = commands.Bot(command_prefix="=", intents=discord.Intents.all())        #Creates the bot Object
 
-bot_status = cycle(["!help"])
+bot_status = cycle(["=help"])
 
 @tasks.loop(seconds=5)          #decorator from discord.ext.tasks : makes this function keep running in loop (every 5 seconds)
 async def change_status():
