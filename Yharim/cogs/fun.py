@@ -1,4 +1,6 @@
 import random
+from os import remove
+
 from discord.ext import commands
 
 class Fun(commands.Cog):
@@ -13,7 +15,7 @@ class Fun(commands.Cog):
         return " ".join(chars)
 
     @commands.command()
-    async def rps(self, ctx, * , item):
+    async def rps(self, ctx, * , item):         #rock, paper, scissor game
         user_choice = self.remove_space(item.lower())
         bot_choice = random.choice(["r", "p", "s"])
 
@@ -38,6 +40,21 @@ class Fun(commands.Cog):
         else:
             await ctx.send(f"type r, p, s")
 
+    @commands.command()
+    async def greet(self, ctx):
+        greet_list = ["Hello", "Nǐ hǎo", "Konnichiwa", "Namaste", "Ciao", "Olá"]
+        await ctx.author.send(random.choice(greet_list))
+
+    @commands.command()
+    async def toss(self, ctx):
+        await ctx.send(random.choice(["Heads.", "Tails."]))
+
+    @commands.command()
+    async def spin(self, ctx, *, items):
+        items = self.remove_space(items.lower())
+        items = items.split(",")
+
+        await ctx.send(f"{random.choice(items)}.")
 
 async def setup(client):
     await client.add_cog(Fun(client))

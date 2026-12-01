@@ -33,19 +33,6 @@ async def main():
         await load()
         await  client.start(TOKEN)
 
-@client.command()
-async def greet(ctx):
-    await ctx.author.send("Hello")
-
-@client.command()
-async def toss(ctx):
-    await ctx.send(random.choice(["Heads", "Tails"]))
-
-@client.command()
-async def spin(ctx, *, items):
-    item_list = items.split(",")
-    await ctx.send(random.choice(item_list))
-
 
 if __name__ == "__main__":
     try:
