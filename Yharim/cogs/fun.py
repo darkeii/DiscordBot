@@ -12,7 +12,9 @@ class Fun(commands.Cog):
                 chars.append(char)
         return "".join(chars)
 
-    @commands.command()
+    @commands.command(
+        usage="<r>, <p>, <s>",
+        help="play Rock, Paper, Scissor with Yharim")
     async def rps(self, ctx, * , item):         #rock, paper, scissor game
         user_choice = self.remove_space(item.lower())
         bot_choice = random.choice(["r", "p", "s"])
@@ -38,22 +40,21 @@ class Fun(commands.Cog):
         else:
             await ctx.send(f"type r, p, s")
 
-    @commands.command()
+    @commands.command(
+        help=f"greetings from Yharim")
     async def greet(self, ctx):
         greet_list = ["Hello", "Nǐ hǎo", "Konnichiwa", "Namaste", "Ciao", "Olá"]
         await ctx.author.send(random.choice(greet_list))
 
-    @commands.command()
+    @commands.command(
+        help="flips a coin (Heads, Tails)")
     async def toss(self, ctx):
         await ctx.send(random.choice(["Heads.", "Tails."]))
 
     @commands.command(
-        brief="Pick a random winner from a list",
-        help="Splits comma-separated names and randomly selects one.",
-        usage="<name1, name2, ...>"
-    )
-    @commands.command()
-    async def spin(self, ctx, *, items):
+        usage="<name1, name2, name3, ...>",
+        help="Splits comma-separated names and randomly selects one")
+    async def spin(self, ctx, *, items:str):
         items = self.remove_space(items.lower())
         items = items.split(",")
 

@@ -8,7 +8,10 @@ class valo(commands.Cog):       #Cog is a class inside commands module (imported
         self.client = client
 
 
-    @commands.command()
+    @commands.command(
+        usage="<match_id>",
+        help="fetches your scorecard of that match"
+    )
     async def matchid(self, ctx, *, match_id):
         API_KEY = os.getenv("HENRIK_API_KEY")
         BASE_URL = "https://api.henrikdev.xyz/valorant/"

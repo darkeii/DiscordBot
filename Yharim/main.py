@@ -1,6 +1,5 @@
 import os
 import discord
-import random
 import asyncio
 from itertools import cycle
 from discord.ext import commands, tasks
@@ -9,7 +8,11 @@ from dotenv import load_dotenv
 load_dotenv()
 TOKEN= os.getenv("DISCORD_TOKEN")
 
-client = commands.Bot(command_prefix="=", intents=discord.Intents.all())        #Creates the bot Object
+client = commands.Bot(                                                              #Creates the bot Object
+    command_prefix="=",
+    intents=discord.Intents.all(),
+    help_command=commands.DefaultHelpCommand(show_parameter_descriptions=False)
+)
 
 bot_status = cycle(["=help"])
 
