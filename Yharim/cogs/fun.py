@@ -1,4 +1,5 @@
 import random
+import discord
 from discord.ext import commands
 
 class Fun(commands.Cog):
@@ -11,6 +12,19 @@ class Fun(commands.Cog):
             if char != " ":
                 chars.append(char)
         return "".join(chars)
+
+    @commands.command()
+    async def embed(self, ctx):
+        embed_message = discord.Embed(title="This is a title", description="This is Description", color= ctx.author.color)          # or color = ctx.author.color()
+
+        embed_message.set_author(name= f"Requested by {ctx.author.display_name}", icon_url= ctx.author.avatar)
+        embed_message.set_thumbnail(url= ctx.guild.icon)
+        embed_message.set_image(url= self.client.user.display_avatar)
+        embed_message.add_field(name="Field name", value="Field value", inline=False)
+        embed_message.set_footer(text= "This is a folder", icon_url=ctx.author.avatar)
+
+        await ctx.send(embed= embed_message)
+
 
     @commands.command(
         usage="<r>, <p>, <s>",
