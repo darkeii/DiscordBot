@@ -15,7 +15,7 @@ class Fun(commands.Cog):
 
     @commands.command()
     async def embed(self, ctx):
-        embed_message = discord.Embed(title="This is a title", description="This is Description", color= ctx.author.color)          # or color = ctx.author.color()
+        embed_message = discord.Embed(title="This is a title", description="This is Description", color= ctx.author.color)          # or color = ctx.author.color
 
         embed_message.set_author(name= f"Requested by {ctx.author.display_name}", icon_url= ctx.author.avatar)
         embed_message.set_thumbnail(url= ctx.guild.icon)
