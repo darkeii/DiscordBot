@@ -3,7 +3,7 @@ from discord.ext import commands
 
 from riot_api import get_mmr, get_last_match, get_match_by_id
 
-class valo(commands.Cog):       #Cog is a class inside commands module (imported above)
+class Valorant(commands.Cog):       #Cog is a class inside commands module (imported above)
     def __init__(self, client):
         self.client = client
 
@@ -22,4 +22,4 @@ class valo(commands.Cog):       #Cog is a class inside commands module (imported
 
 
 async def setup(client):
-    await client.add_cog(valo(client))
+    await client.add_cog(Valorant(client))
